@@ -11,8 +11,8 @@
     var APP_NAME = "dzGuardApp";
     var OVERLAY_ID = "dzGuardOverlay";
 
-    var maintenance = null;   // {enabled, message, image}
-    var blocked = null;       // {blocked, reason}
+    var maintenance = null;
+    var blocked = null;
     var listeningUid = null;
     var offBlocked = null;
 
