@@ -62,30 +62,33 @@
 
     var STYLE_ID = "dzGuardStyle";
     function ensureStyle() {
-        if (document.getElementById(STYLE_ID)) return;
-        var st = document.createElement("style");
-        st.id = STYLE_ID;
-        st.textContent =
-            "#" + OVERLAY_ID + "{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;" +
-            "padding:28px 22px;box-sizing:border-box;text-align:center;overflow-y:auto;color:#fff;" +
-            "background:radial-gradient(circle at 50% 0%,#141a3d 0%,#070a13 60%);" +
-            "font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif}" +
-            "#" + OVERLAY_ID + " .dzg-ico{width:84px;height:84px;margin-bottom:18px;border-radius:50%;display:grid;place-items:center}" +
-            "#" + OVERLAY_ID + " .dzg-ico.mt{color:#7aa2ff;background:rgba(76,125,255,.14);box-shadow:0 0 0 6px rgba(76,125,255,.07)}" +
-            "#" + OVERLAY_ID + " .dzg-ico.bl{color:#ff5d73;background:rgba(255,93,115,.12);box-shadow:0 0 0 6px rgba(255,93,115,.06)}" +
-            "#" + OVERLAY_ID + " .dzg-img{width:100%;max-width:300px;max-height:360px;object-fit:contain;border-radius:22px;margin-bottom:18px;" +
-            "box-shadow:0 10px 35px rgba(0,0,0,.35),0 0 25px rgba(76,125,255,.15)}" +
-            "#" + OVERLAY_ID + " .dzg-title{font-size:26px;font-weight:800;line-height:1.25;margin-bottom:10px;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}" +
-            "#" + OVERLAY_ID + " .dzg-title.mt{background-image:linear-gradient(135deg,#fff,#8fb0ff)}" +
-            "#" + OVERLAY_ID + " .dzg-title.bl{background-image:linear-gradient(135deg,#fff,#ff8fa0)}" +
-            "#" + OVERLAY_ID + " .dzg-desc{color:#b6bedf;font-size:14.5px;line-height:1.7;max-width:380px;white-space:pre-wrap;word-break:break-word}" +
-            "#" + OVERLAY_ID + " .dzg-btn{margin-top:26px;background:#ff5d73;color:#fff;border:none;min-height:48px;padding:14px 30px;border-radius:14px;font-weight:700;font-size:14px;cursor:pointer}" +
-            "html.dz-guard-lock,html.dz-guard-lock body{overflow:hidden!important}";
-        (document.head || document.documentElement).appendChild(st);
+        if (!document.getElementById(STYLE_ID)) {
+            var st = document.createElement("style");
+            st.id = STYLE_ID;
+            st.textContent =
+                "#" + OVERLAY_ID + "{position:fixed;inset:0;z-index:2147483647;overflow-y:auto;color:#fff;" +
+                "background-color:#070a13;background-image:radial-gradient(900px 520px at 8% -6%,rgba(77,124,255,.14) 0%,transparent 62%),radial-gradient(760px 480px at 96% 104%,rgba(54,226,168,.07) 0%,transparent 60%);" +
+                "font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif}" +
+                "#" + OVERLAY_ID + ".dzg-blocked{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;text-align:center;background:#070a13}" +
+                "html.dz-guard-lock,html.dz-guard-lock body{overflow:hidden!important}";
+            (document.head || document.documentElement).appendChild(st);
+        }
+        var hasCss = false;
+        for (var i = 0; i < document.styleSheets.length; i++) {
+            var h = document.styleSheets[i].href || "";
+            if (h.indexOf("style.css") !== -1) { hasCss = true; break; }
+        }
+        if (!hasCss && !document.getElementById("dzGuardCss")) {
+            var lk = document.createElement("link");
+            lk.id = "dzGuardCss";
+            lk.rel = "stylesheet";
+            lk.href = "/style.css";
+            (document.head || document.documentElement).appendChild(lk);
+        }
     }
 
-    var ICON_MT = '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 1 4.9-4.9l-2.7 2.7 1.6 1.6 2.7-2.7a4 4 0 0 1-4.9 4.9L7 17.1a2.1 2.1 0 1 1-3-3z"/></svg>';
-    var ICON_BL = '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m5.3 5.3 13.4 13.4"/></svg>';
+    var ICON_MT = '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 4.9-4.9l-2.7 2.7 1.6 1.6 2.7-2.7a4 4 0 0 1-4.9 4.9L7 17.1a2.1 2.1 0 1 1-3-3z"/></svg>';
+    var ICON_BL = '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m5.3 5.3 13.4 13.4"/></svg>';
 
     function el(tag, cls, text) {
         var n = document.createElement(tag);
@@ -116,32 +119,50 @@
         var ov = el("div");
         ov.id = OVERLAY_ID;
         ov.setAttribute("data-sig", sig);
-        ov.setAttribute("role", "alertdialog");
-        ov.setAttribute("aria-modal", "true");
 
         if (mode === "blocked") {
-            var ic = el("div", "dzg-ico bl"); ic.innerHTML = ICON_BL; ov.appendChild(ic);
-            ov.appendChild(el("div", "dzg-title bl", "Akun Kamu Diblokir"));
-            var d = el("div", "dzg-desc", "Akun ini telah diblokir oleh admin dan tidak bisa lagi mengakses layanan danzclean." +
-                (blocked.reason ? "\n\nAlasan: " + blocked.reason : "") +
-                "\n\nJika kamu merasa ini kesalahan, silakan hubungi admin.");
-            ov.appendChild(d);
-            var b = el("button", "dzg-btn", "LOGOUT");
-            b.type = "button";
-            b.addEventListener("click", logout);
-            ov.appendChild(b);
+            ov.className = "dzg-blocked";
+            ov.innerHTML =
+                '<div style="width:84px;height:84px;margin-bottom:18px;border-radius:50%;display:grid;place-items:center;color:#ff5d73;background:rgba(255,93,115,.12);box-shadow:0 0 0 6px rgba(255,93,115,.06);">' + ICON_BL + '</div>' +
+                '<div style="font-size:24px;font-weight:800;margin-bottom:10px;background:linear-gradient(135deg,#ffffff,#ff8fa0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Akun Kamu Diblokir</div>' +
+                '<div id="dzgBlockedDesc" style="color:#b6bedf;font-size:14px;max-width:360px;line-height:1.7;margin-bottom:26px;">Akun ini telah diblokir oleh admin dan tidak bisa lagi mengakses layanan danzclean.<span id="dzgReason"></span><br><br>Jika kamu merasa ini kesalahan, silakan hubungi admin.</div>' +
+                '<button id="dzgLogoutBtn" type="button" style="background:#ff5d73;color:#fff;border:none;min-height:48px;padding:14px 30px;border-radius:14px;font-weight:700;font-size:14px;cursor:pointer;">LOGOUT</button>';
+            if (blocked.reason) {
+                var rs = ov.querySelector("#dzgReason");
+                rs.appendChild(document.createElement("br"));
+                rs.appendChild(document.createElement("br"));
+                var bb = document.createElement("b");
+                bb.textContent = "Alasan:";
+                rs.appendChild(bb);
+                rs.appendChild(document.createTextNode(" " + blocked.reason));
+            }
+            ov.querySelector("#dzgLogoutBtn").addEventListener("click", logout);
         } else {
+            var page = el("div", "maintenance-page maintenance-admin");
+            for (var i = 0; i < 7; i++) page.appendChild(el("div", "line"));
+
+            var card = el("div", "maintenance-card");
+            var ic = el("div", "icon"); ic.innerHTML = ICON_MT; card.appendChild(ic);
+
+            var title = el("div", "maintenance-title");
+            title.appendChild(document.createTextNode("Perbaikan"));
+            title.appendChild(document.createElement("br"));
+            title.appendChild(document.createTextNode("Danzclean"));
+            card.appendChild(title);
+
             var img = safeImage(maintenance.image);
             if (img) {
-                var im = el("img", "dzg-img");
+                var wrap = el("div", "maintenance-image-wrapper");
+                var im = el("img", "maintenance-image");
                 im.alt = "";
                 im.src = img;
-                ov.appendChild(im);
-            } else {
-                var ic2 = el("div", "dzg-ico mt"); ic2.innerHTML = ICON_MT; ov.appendChild(ic2);
+                wrap.appendChild(im);
+                card.appendChild(wrap);
             }
-            ov.appendChild(el("div", "dzg-title mt", "Sedang Perbaikan"));
-            ov.appendChild(el("div", "dzg-desc", maintenance.message || "Website sedang diperbaiki"));
+
+            card.appendChild(el("div", "desc", maintenance.message || "Website sedang diperbaiki"));
+            page.appendChild(card);
+            ov.appendChild(page);
         }
 
         (document.body || document.documentElement).appendChild(ov);
