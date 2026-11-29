@@ -254,7 +254,10 @@
         offBlocked = function () { ref.off("value", cb); };
     }
 
+    var started = false;
     function start() {
+        if (started) return;
+        started = true;
         ensureSdk().then(function () {
             var db = getDb();
 
@@ -294,5 +297,9 @@
         }
     }).observe(document.documentElement, { childList: true });
 
-    start();
+    if (document.readyState === "complete") start();
+    else {
+        window.addEventListener("load", start);
+        setTimeout(start, 8000);
+    }
 })();
