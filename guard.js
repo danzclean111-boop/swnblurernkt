@@ -70,6 +70,23 @@
                 "background-color:#070a13;background-image:radial-gradient(900px 520px at 8% -6%,rgba(77,124,255,.14) 0%,transparent 62%),radial-gradient(760px 480px at 96% 104%,rgba(54,226,168,.07) 0%,transparent 60%);" +
                 "font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif}" +
                 "#" + OVERLAY_ID + ".dzg-blocked{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;text-align:center;background:#070a13}" +
+                "#" + OVERLAY_ID + " .dzg-msg{width:100%;margin:2px 0 22px;padding:16px 18px;border-radius:18px;font-size:19px;font-weight:800;line-height:1.45;color:#fff;white-space:pre-wrap;word-break:break-word;" +
+                "background:linear-gradient(135deg,rgba(76,125,255,.22),rgba(54,226,168,.14));border:1px solid rgba(115,165,255,.35);box-shadow:0 0 24px rgba(76,125,255,.18)}" +
+                "#" + OVERLAY_ID + " .dzg-dots{display:flex;gap:9px;justify-content:center;margin-bottom:16px}" +
+                "#" + OVERLAY_ID + " .dzg-dots span{width:11px;height:11px;border-radius:50%;background:#73a5ff;animation:dzgBounce 1.1s ease-in-out infinite}" +
+                "#" + OVERLAY_ID + " .dzg-dots span:nth-child(2){animation-delay:.15s;background:#8fb0ff}" +
+                "#" + OVERLAY_ID + " .dzg-dots span:nth-child(3){animation-delay:.3s;background:#36e2a8}" +
+                "#" + OVERLAY_ID + " .dzg-bar{width:100%;max-width:240px;height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:24px}" +
+                "#" + OVERLAY_ID + " .dzg-bar span{display:block;width:40%;height:100%;border-radius:99px;background:linear-gradient(90deg,#4d7cff,#36e2a8);animation:dzgSlide 1.4s ease-in-out infinite}" +
+                "#" + OVERLAY_ID + " .dzg-info{width:100%;max-width:300px;height:52px;border:none;border-radius:16px;font-size:15px;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(135deg,#4d7cff,#6a5cff);box-shadow:0 8px 24px rgba(77,124,255,.35)}" +
+                "#" + OVERLAY_ID + " .dzg-pop{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(3,5,12,.72);backdrop-filter:blur(6px)}" +
+                "#" + OVERLAY_ID + " .dzg-pop-box{width:100%;max-width:360px;padding:26px 22px;border-radius:26px;text-align:center;background:linear-gradient(145deg,rgba(14,18,45,.98),rgba(6,9,24,.98));border:1px solid rgba(255,255,255,.08)}" +
+                "#" + OVERLAY_ID + " .dzg-pop-title{font-size:20px;font-weight:800;margin-bottom:12px}" +
+                "#" + OVERLAY_ID + " .dzg-pop-text{font-size:16px;font-weight:700;line-height:1.55;margin-bottom:10px;white-space:pre-wrap;word-break:break-word}" +
+                "#" + OVERLAY_ID + " .dzg-pop-sub{font-size:13px;color:#aeb8e8;line-height:1.6;margin-bottom:20px}" +
+                "#" + OVERLAY_ID + " .dzg-pop-btn{width:100%;height:48px;border:none;border-radius:14px;font-weight:800;font-size:14px;color:#fff;cursor:pointer;background:linear-gradient(135deg,#4d7cff,#6a5cff)}" +
+                "@keyframes dzgBounce{0%,80%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-9px);opacity:1}}" +
+                "@keyframes dzgSlide{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}" +
                 "html.dz-guard-lock,html.dz-guard-lock body{overflow:hidden!important}";
             (document.head || document.documentElement).appendChild(st);
         }
@@ -138,7 +155,7 @@
             }
             ov.querySelector("#dzgLogoutBtn").addEventListener("click", logout);
         } else {
-            var page = el("div", "maintenance-page maintenance-admin");
+            var page = el("div", "maintenance-page");
             for (var i = 0; i < 7; i++) page.appendChild(el("div", "line"));
 
             var card = el("div", "maintenance-card");
@@ -160,7 +177,34 @@
                 card.appendChild(wrap);
             }
 
-            card.appendChild(el("div", "desc", maintenance.message || "Website sedang diperbaiki"));
+            var msgText = maintenance.message || "Website sedang perbaikan";
+            card.appendChild(el("div", "dzg-msg", msgText));
+
+            var dots = el("div", "dzg-dots");
+            for (var d = 0; d < 3; d++) dots.appendChild(el("span"));
+            card.appendChild(dots);
+
+            var bar = el("div", "dzg-bar");
+            bar.appendChild(el("span"));
+            card.appendChild(bar);
+
+            var info = el("button", "dzg-info", "Informasi");
+            info.type = "button";
+            info.addEventListener("click", function () {
+                var pop = el("div", "dzg-pop");
+                var box = el("div", "dzg-pop-box");
+                box.appendChild(el("div", "dzg-pop-title", "Informasi"));
+                box.appendChild(el("div", "dzg-pop-text", msgText));
+                box.appendChild(el("div", "dzg-pop-sub", "Halaman akan terbuka otomatis setelah perbaikan selesai."));
+                var ok = el("button", "dzg-pop-btn", "OKE");
+                ok.type = "button";
+                ok.addEventListener("click", function () { pop.remove(); });
+                pop.addEventListener("click", function (e) { if (e.target === pop) pop.remove(); });
+                box.appendChild(ok);
+                pop.appendChild(box);
+                ov.appendChild(pop);
+            });
+            card.appendChild(info);
             page.appendChild(card);
             ov.appendChild(page);
         }
