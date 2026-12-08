@@ -78,13 +78,25 @@
                 "#" + OVERLAY_ID + " .dzg-dots span:nth-child(3){animation-delay:.3s;background:#36e2a8}" +
                 "#" + OVERLAY_ID + " .dzg-bar{width:100%;max-width:240px;height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:24px}" +
                 "#" + OVERLAY_ID + " .dzg-bar span{display:block;width:40%;height:100%;border-radius:99px;background:linear-gradient(90deg,#4d7cff,#36e2a8);animation:dzgSlide 1.4s ease-in-out infinite}" +
-                "#" + OVERLAY_ID + " .dzg-info{width:100%;max-width:300px;height:52px;border:none;border-radius:16px;font-size:15px;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(135deg,#4d7cff,#6a5cff);box-shadow:0 8px 24px rgba(77,124,255,.35)}" +
-                "#" + OVERLAY_ID + " .dzg-pop{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(3,5,12,.72);backdrop-filter:blur(6px)}" +
-                "#" + OVERLAY_ID + " .dzg-pop-box{width:100%;max-width:360px;padding:26px 22px;border-radius:26px;text-align:center;background:linear-gradient(145deg,rgba(14,18,45,.98),rgba(6,9,24,.98));border:1px solid rgba(255,255,255,.08)}" +
-                "#" + OVERLAY_ID + " .dzg-pop-title{font-size:20px;font-weight:800;margin-bottom:12px}" +
-                "#" + OVERLAY_ID + " .dzg-pop-text{font-size:16px;font-weight:700;line-height:1.55;margin-bottom:10px;white-space:pre-wrap;word-break:break-word}" +
-                "#" + OVERLAY_ID + " .dzg-pop-sub{font-size:13px;color:#aeb8e8;line-height:1.6;margin-bottom:20px}" +
-                "#" + OVERLAY_ID + " .dzg-pop-btn{width:100%;height:48px;border:none;border-radius:14px;font-weight:800;font-size:14px;color:#fff;cursor:pointer;background:linear-gradient(135deg,#4d7cff,#6a5cff)}" +
+                "#" + OVERLAY_ID + " .dzg-info{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:320px;min-height:60px;padding:10px 20px;border:0;border-radius:18px;overflow:hidden;font-family:inherit;color:#03210f;cursor:pointer;" +
+                "background:linear-gradient(135deg,#3dff8f 0%,#25d366 55%,#17b857 100%);" +
+                "box-shadow:0 0 0 2px rgba(255,255,255,.28) inset,0 10px 28px rgba(37,211,102,.5),0 0 34px rgba(37,211,102,.38);" +
+                "animation:dzgPulse 1.9s ease-in-out infinite;" +
+                "-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;" +
+                "transition:transform .16s cubic-bezier(.22,1,.36,1),filter .16s}" +
+                "#" + OVERLAY_ID + " .dzg-info::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:dzgShine 2.8s ease-in-out infinite;pointer-events:none}" +
+                "#" + OVERLAY_ID + " .dzg-info:hover{filter:brightness(1.06)}" +
+                "#" + OVERLAY_ID + " .dzg-info:active{transform:scale(.96);filter:brightness(.95)}" +
+                "#" + OVERLAY_ID + " .dzg-info:focus-visible{outline:3px solid #fff;outline-offset:3px}" +
+                "#" + OVERLAY_ID + " .dzg-info *{pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}" +
+                "#" + OVERLAY_ID + " .dzg-info-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#03210f;color:#3dff8f}" +
+                "#" + OVERLAY_ID + " .dzg-info-tx{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}" +
+                "#" + OVERLAY_ID + " .dzg-info-tx b{font-size:17px;font-weight:800;letter-spacing:.2px}" +
+                "#" + OVERLAY_ID + " .dzg-info-tx small{font-size:12px;font-weight:700;opacity:.82;margin-top:3px}" +
+                "#" + OVERLAY_ID + " .dzg-info-ar{flex:none;margin-left:2px}" +
+                "@keyframes dzgPulse{0%,100%{box-shadow:0 0 0 2px rgba(255,255,255,.28) inset,0 10px 28px rgba(37,211,102,.5),0 0 22px rgba(37,211,102,.3)}50%{box-shadow:0 0 0 2px rgba(255,255,255,.28) inset,0 12px 34px rgba(37,211,102,.7),0 0 46px rgba(37,211,102,.6)}}" +
+                "@keyframes dzgShine{0%,55%{left:-60%}100%{left:130%}}" +
+                "@media (prefers-reduced-motion:reduce){#" + OVERLAY_ID + " .dzg-info,#" + OVERLAY_ID + " .dzg-info::after{animation:none}}" +
                 "@keyframes dzgBounce{0%,80%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-9px);opacity:1}}" +
                 "@keyframes dzgSlide{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}" +
                 "html.dz-guard-lock,html.dz-guard-lock body{overflow:hidden!important}";
@@ -106,6 +118,10 @@
 
     var ICON_MT = '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 4.9-4.9l-2.7 2.7 1.6 1.6 2.7-2.7a4 4 0 0 1-4.9 4.9L7 17.1a2.1 2.1 0 1 1-3-3z"/></svg>';
     var ICON_BL = '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m5.3 5.3 13.4 13.4"/></svg>';
+
+    var CHANNEL_URL = "https://whatsapp.com/channel/0029VbCPkeX2UPBEbTumgG2Y";
+    var ICON_WA = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.84 9.84 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29z"/></svg>';
+    var ICON_ARROW = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
 
     function el(tag, cls, text) {
         var n = document.createElement(tag);
@@ -188,21 +204,21 @@
             bar.appendChild(el("span"));
             card.appendChild(bar);
 
-            var info = el("button", "dzg-info", "Informasi");
+            var info = el("button", "dzg-info");
             info.type = "button";
+            info.setAttribute("aria-label", "Informasi: buka saluran WhatsApp danzclean");
+            info.innerHTML =
+                '<span class="dzg-info-ic">' + ICON_WA + '</span>' +
+                '<span class="dzg-info-tx"><b>Informasi</b><small>Buka Saluran WhatsApp</small></span>' +
+                '<span class="dzg-info-ar">' + ICON_ARROW + '</span>';
             info.addEventListener("click", function () {
-                var pop = el("div", "dzg-pop");
-                var box = el("div", "dzg-pop-box");
-                box.appendChild(el("div", "dzg-pop-title", "Informasi"));
-                box.appendChild(el("div", "dzg-pop-text", msgText));
-                box.appendChild(el("div", "dzg-pop-sub", "Halaman akan terbuka otomatis setelah perbaikan selesai."));
-                var ok = el("button", "dzg-pop-btn", "OKE");
-                ok.type = "button";
-                ok.addEventListener("click", function () { pop.remove(); });
-                pop.addEventListener("click", function (e) { if (e.target === pop) pop.remove(); });
-                box.appendChild(ok);
-                pop.appendChild(box);
-                ov.appendChild(pop);
+                var w = null;
+                try { w = window.open(CHANNEL_URL, "_blank", "noopener,noreferrer"); } catch (e) {}
+                if (!w) location.href = CHANNEL_URL;
+            });
+            // tidak bisa ditekan-tahan: blok menu konteks, seleksi, dan drag
+            ["contextmenu", "selectstart", "dragstart", "gesturestart"].forEach(function (ev) {
+                info.addEventListener(ev, function (e) { e.preventDefault(); });
             });
             card.appendChild(info);
             page.appendChild(card);
