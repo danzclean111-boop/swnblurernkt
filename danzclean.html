@@ -23,165 +23,253 @@
 </script>    
 <link rel="icon" href="/favicon.png" type="image/png">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+<link rel="preload" as="image" href="/media/before.png" fetchpriority="high">
+<link rel="preload" as="image" href="/media/after.png" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=20261211d">
+<meta name="theme-color" content="#060913">
+<script>document.documentElement.classList.add("lp-js");</script>
 
 </head>
 
-<body>
+<body class="lp">
 
-<div class="ambient">
-    <span class="a1"></span>
-    <span class="a2"></span>
-    <span class="a3"></span>
-</div>
+<div class="lp-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
 
-<nav class="nav">
-    <div class="nav-logo">
-        <span class="nav-logo-dot"></span>
-        DanzClean
+<header class="lp-nav">
+    <div class="lp-nav-in">
+        <a href="/danzclean" class="lp-logo" aria-label="DanzClean beranda">
+            <span class="lp-logo-mark"><img src="./media/meta.png" alt="" width="40" height="40" decoding="async"></span>
+            DanzClean
+        </a>
+        <nav class="lp-links" aria-label="Menu utama">
+            <a href="#fitur">Fitur</a>
+            <a href="#cara-kerja">Tutorial</a>
+            <a href="#kreator">Kreator</a>
+            <a href="https://whatsapp.com/channel/0029VbCPkeX2UPBEbTumgG2Y" target="_blank" rel="noopener noreferrer">Channel</a>
+        </nav>
+        <a href="/login.html" class="lp-nav-cta">Login</a>
     </div>
-    <div class="nav-links">
-        <a href="#fitur">Fitur</a>
-        <a href="#cara-kerja">Tutorial</a>
-    </div>
-    <a href="/login.html" class="nav-login">Login</a>
-</nav>
+</header>
 
-<section class="hero section">
-    <div class="eyebrow">Upload Status WhatsApp HD</div>
-    <h1 class="hero-title">
-        Status HD, <span class="grad">Tanpa Blur.</span><br>
-        Tanpa Ribet.
-    </h1>
-<p class="hero-desc">
-    DanzClean adalah website upload Status WhatsApp HD dan TikTok HD tanpa blur.
-    Foto dan video kamu tetap tajam pas diupload, plus downloader TikTok, Instagram,
-    YouTube, dan Pinterest dalam satu tempat. Gratis.
-</p>
-    <div class="hero-cta">
-        <a href="/login.html" class="btn-primary">Login untuk Mulai</a>
-        <a href="#fitur" class="btn-ghost">Lihat semua fitur ↓</a>
-    </div>
-
-    <div class="demo-wrap">
-        <div class="demo-frame">
-            <div class="demo-layer blur">
-                
-                <img src="https://h.top4top.io/p_3921t2suf0.png" alt="Contoh status blur">
-            </div>
-            <div class="demo-layer sharp" id="demoSharp">
-                
-                <img src="https://i.top4top.io/p_3921n7f5g1.png">
-            </div>
-            <div class="demo-tag left">Sebelum</div>
-            <div class="demo-tag right">Sesudah</div>
-            <div class="demo-handle" id="demoHandle"></div>
-            <input type="range" min="0" max="100" value="50" class="demo-slider" id="demoSlider">
+<main>
+<section class="lp-wrap lp-hero">
+    <div class="lp-hero-copy">
+        <div class="lp-eyebrow"><span class="lp-dot"></span>Upload Status WhatsApp HD</div>
+        <h1 class="lp-title">
+            Status HD,<br><span class="lp-grad">Tanpa Blur.</span><br>Tanpa Ribet.
+        </h1>
+        <p class="lp-desc">
+            DanzClean adalah website upload Status WhatsApp HD dan TikTok HD tanpa blur.
+            Foto dan video kamu tetap <b>tajam</b> pas diupload, plus downloader TikTok, Instagram,
+            YouTube, dan Pinterest dalam satu tempat. Gratis.
+        </p>
+        <div class="lp-cta">
+            <a href="#fitur" class="lp-btn lp-btn-primary">Lihat semua fitur <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>
         </div>
-        <div class="demo-caption">Geser buat lihat bedanya — sebelum & sesudah DanzClean</div>
+        <ul class="lp-trust" aria-label="Keunggulan">
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tanpa kompres</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Downloader</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Aman</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>100% gratis</li>
+        </ul>
     </div>
 
-    <div class="chip-row">
-        <div class="chip">Tanpa kompres</div>
-        <div class="chip">downloader</div>
-        <div class="chip">Aman</div>
-        <div class="chip">100% gratis</div>
+    <div class="lp-demo">
+        <div class="lp-phone">
+            <i class="lp-br tl"></i><i class="lp-br tr"></i><i class="lp-br bl"></i><i class="lp-br brr"></i>
+            <div class="lp-frame">
+                <div class="lp-layer lp-blur">
+                    <img src="/media/before.png" alt="Contoh status blur sebelum DanzClean" width="540" height="960" loading="eager" fetchpriority="high" decoding="async">
+                </div>
+                <div class="lp-layer lp-sharp" id="demoSharp">
+                    <img src="/media/after.png" alt="Contoh status tajam sesudah DanzClean" width="540" height="960" loading="eager" fetchpriority="high" decoding="async">
+                </div>
+                <span class="lp-tag l">Sebelum</span>
+                <span class="lp-tag r">Sesudah</span>
+                <div class="lp-handle" id="demoHandle"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></svg></span></div>
+                <div class="lp-hint" id="demoHint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></svg> Geser</div>
+                <input type="range" min="0" max="100" value="50" class="lp-slider" id="demoSlider" aria-label="Geser untuk membandingkan sebelum dan sesudah">
+                <span class="lp-focus-ring"></span>
+            </div>
+        </div>
+        <p class="lp-caption">Geser buat lihat bedanya — sebelum &amp; sesudah DanzClean</p>
     </div>
 </section>
 
-<section class="section" id="fitur">
-    <div class="section-head">
-        <div class="eyebrow" style="justify-content:center;">Kenapa DanzClean</div>
-        <div class="section-title">Semua yang kamu butuh, satu tempat</div>
-        <div class="section-sub">Nggak cuma upload status HD, DanzClean juga bantu ambil konten dari platform favorit kamu.</div>
-    </div>
-
-    <div class="feature-grid" id="featureGrid">
-        <div class="feature-card">
-            <div class="feature-icon"><img src="./media/upload.png" alt="Upload"></div>
-            <div class="feature-title">Upload Status HD</div>
-            <div class="feature-desc">Foto dan video diupload tanpa dikompres berlebihan, hasil status tetap tajam kayak aslinya.</div>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon"><img src="./media/tiktok.png" alt="TikTok"></div>
-            <div class="feature-title">TikTok Downloader</div>
-            <div class="feature-desc">Unduh video TikTok tanpa watermark, langsung simpan ke galeri dalam hitungan detik.</div>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon"><img src="./media/instagram.png" alt="Instagram"></div>
-            <div class="feature-title">Instagram Downloader</div>
-            <div class="feature-desc">Ambil foto, video, reels, atau story Instagram dengan kualitas asli tanpa ribet.</div>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon"><img src="./media/youtube.png" alt="YouTube"></div>
-            <div class="feature-title">YouTube Downloader</div>
-            <div class="feature-desc">Simpan video atau audio YouTube favorit kamu, kualitas bisa dipilih sesuai kebutuhan.</div>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon"><img src="./media/pin.png" alt="Pinterest"></div>
-            <div class="feature-title">Pinterest Downloader</div>
-            <div class="feature-desc">Download gambar Pinterest resolusi penuh buat referensi atau koleksi kamu.</div>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon"><img src="./media/lock.png" alt="Aman & Privat"></div>
-            <div class="feature-title">Aman & Privat</div>
-            <div class="feature-desc">Akun kamu terlindungi, dan cuma kamu yang bisa akses histori upload milikmu sendiri.</div>
-        </div>
+<section class="lp-wrap lp-strip" aria-label="Platform yang didukung">
+    <div class="lp-strip-in">
+        <div class="lp-strip-lb">Satu tempat untuk</div>
+        <span class="lp-plat"><img src="./media/wa.png" alt="" width="26" height="26" loading="lazy">Status WhatsApp</span>
+        <span class="lp-plat"><img src="./media/tiktok.png" alt="" width="26" height="26" loading="lazy">TikTok</span>
+        <span class="lp-plat"><img src="./media/instagram.png" alt="" width="26" height="26" loading="lazy">Instagram</span>
+        <span class="lp-plat"><img src="./media/youtube.png" alt="" width="26" height="26" loading="lazy">YouTube</span>
+        <span class="lp-plat"><img src="./media/pin.png" alt="" width="26" height="26" loading="lazy">Pinterest</span>
     </div>
 </section>
 
-<section class="section" id="cara-kerja">
-    <div class="section-head" style="margin-bottom:10px;">
-        <div class="eyebrow" style="justify-content:center;">Tutorial</div>
-        <div class="section-title">Mulai dalam 4 langkah</div>
-        <div class="section-sub">Simple, mudah, muantap.</div>
+<section class="lp-wrap lp-sec" id="fitur">
+    <div class="lp-head lp-rv">
+        <div class="lp-eyebrow">Kenapa DanzClean</div>
+        <h2 class="lp-h2">Semua yang kamu butuh, satu tempat</h2>
+        <p class="lp-sub">Nggak cuma upload status HD, DanzClean juga bantu ambil konten dari platform favorit kamu.</p>
     </div>
 
-    <div class="steps" id="stepsList">
-        <div class="step">
-            <div class="step-num">1</div>
-            <div>
-                <div class="step-title">Login atau daftar akun</div>
-                <div class="step-desc">Login pakai Google atau bikin akun manual pakai email, cuma butuh sebentar. isi nomor harus gini contoh: 6285712345678</div>
-            </div>
-        </div>
-                <div class="step">
-            <div class="step-num">2</div>
-            <div>
-                <div class="step-title">JOIN GROUP</div>
-                <div class="step-desc">Join group dulu agar bisa terkirim video ke group (wajib)</div>
-            </div>
-        </div>
-        <div class="step">
-            <div class="step-num">3</div>
-            <div>
-                <div class="step-title">UPLOAD VIDEO/FOTO</div>
-                <div class="step-desc">Tinggal upload video/foto dan tinggal pencet tombol upload</div>
-            </div>
-        </div>
-        <div class="step">
-            <div class="step-num">4</div>
-            <div>
-                <div class="step-title">Selesai</div>
-                <div class="step-desc">cek di group dan teruskan video yang sudah muncul ke status whattsapp</div>
-            </div>
-        </div>
+    <div class="lp-bento">
+        <article class="lp-card lead lp-rv">
+            <div class="lp-ic lp-ic-up"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.75 4.75 0 0 1-.5 9.5"/><path d="m12 20.5V12"/><path d="m8.8 14.8 3.2-3.2 3.2 3.2"/></svg></div>
+            <span class="lp-badge">Fitur utama</span>
+            <h3>Upload Status HD</h3>
+            <p>Foto dan video diupload tanpa dikompres berlebihan, hasil status tetap tajam kayak aslinya.</p>
+            <div class="lp-mini" aria-hidden="true"><span style="--w:96%"></span><span style="--w:88%"></span><span style="--w:100%"></span></div>
+        </article>
+        <article class="lp-card lp-rv" style="--d:.06s">
+            <div class="lp-ic"><img src="./media/tiktok.png" alt="" width="34" height="34" loading="lazy"></div>
+            <h3>TikTok Downloader</h3>
+            <p>Unduh video TikTok tanpa watermark, langsung simpan ke galeri dalam hitungan detik.</p>
+        </article>
+        <article class="lp-card lp-rv">
+            <div class="lp-ic"><img src="./media/instagram.png" alt="" width="34" height="34" loading="lazy"></div>
+            <h3>Instagram Downloader</h3>
+            <p>Ambil foto, video, reels, atau story Instagram dengan kualitas asli tanpa ribet.</p>
+        </article>
+        <article class="lp-card lp-rv" style="--d:.06s">
+            <div class="lp-ic"><img src="./media/youtube.png" alt="" width="34" height="34" loading="lazy"></div>
+            <h3>YouTube Downloader</h3>
+            <p>Simpan video atau audio YouTube favorit kamu, kualitas bisa dipilih sesuai kebutuhan.</p>
+        </article>
+        <article class="lp-card lp-rv" style="--d:.12s">
+            <div class="lp-ic"><img src="./media/pin.png" alt="" width="34" height="34" loading="lazy"></div>
+            <h3>Pinterest Downloader</h3>
+            <p>Download gambar Pinterest resolusi penuh buat referensi atau koleksi kamu.</p>
+        </article>
+        <article class="lp-card wide lp-rv">
+            <div class="lp-ic"><img src="./media/lock.png" alt="" width="34" height="34" loading="lazy"></div>
+            <h3>Aman &amp; Privat</h3>
+            <p>Akun kamu terlindungi, dan cuma kamu yang bisa akses akun milikmu sendiri.</p>
+        </article>
     </div>
 </section>
 
-<div class="cta-banner">
-    <div class="cta-title">Siap coba DanzClean?</div>
-    <div class="cta-desc">Login sekarang dan mulai upload status HD atau download konten favorit kamu, gratis.</div>
-    <a href="/login.html" class="btn-primary">Login Sekarang</a>
-</div>
-
-<footer class="site-footer">
-    <div class="footer-logo">DanzClean</div>
-    <div class="footer-links">
-        <a href="https://whatsapp.com/channel/0029VbCPkeX2UPBEbTumgG2Y" target="_blank">Channel WhatsApp</a>
-        <a href="/login.html">Login</a>
+<section class="lp-wrap lp-sec" id="cara-kerja">
+    <div class="lp-head lp-rv">
+        <div class="lp-eyebrow">Tutorial</div>
+        <h2 class="lp-h2">Mulai dalam 4 langkah</h2>
+        <p class="lp-sub">Simple, mudah, muantap.</p>
     </div>
-    <div class="footer-copy">DanzClean</div>
+
+    <ol class="lp-steps" style="list-style:none;padding:0;margin:0;">
+        <li class="lp-step lp-rv">
+            <div class="lp-num">1</div>
+            <div>
+                <h3>Login atau daftar akun</h3>
+                <p>Login pakai Google atau bikin akun manual pakai email, cuma butuh sebentar. Isi nomor harus gini, contoh:</p>
+                <span class="lp-code">6285712345678</span>
+            </div>
+        </li>
+        <li class="lp-step lp-rv" style="--d:.06s">
+            <div class="lp-num">2</div>
+            <div>
+                <h3>Join Group <span class="lp-must">Wajib</span></h3>
+                <p>Join group dulu agar video bisa terkirim ke group.</p>
+            </div>
+        </li>
+        <li class="lp-step lp-rv" style="--d:.12s">
+            <div class="lp-num">3</div>
+            <div>
+                <h3>Upload Video/Foto</h3>
+                <p>Tinggal upload video/foto dan tinggal pencet tombol upload.</p>
+            </div>
+        </li>
+        <li class="lp-step lp-rv" style="--d:.18s">
+            <div class="lp-num">4</div>
+            <div>
+                <h3>Selesai</h3>
+                <p>Cek di group dan teruskan video yang sudah muncul ke status WhatsApp.</p>
+            </div>
+        </li>
+    </ol>
+</section>
+
+
+<section class="lp-wrap lp-sec" id="kreator">
+    <div class="lp-head lp-rv">
+        <div class="lp-eyebrow">Kreator</div>
+        <h2 class="lp-h2">Kenalan sama pembuatnya</h2>
+        <p class="lp-sub">Tarik talinya, atau geser kartunya ke kanan/kiri buat lihat kenapa DanzClean beda.</p>
+    </div>
+
+    <div class="lp-flip-wrap lp-rv">
+        <div class="lp-stage is-pre" id="creatorStage">
+            <svg class="lp-strap" aria-hidden="true" focusable="false">
+                <defs><clipPath id="lsClip"><path id="lsClipP"/></clipPath></defs>
+                <path id="lsEdge" fill="none" stroke="#0a1450" stroke-linejoin="round"/>
+                <g id="lsSegs"></g>
+                <g clip-path="url(#lsClip)">
+                    <path id="lsBase" fill="none" stroke="none"/>
+                    <path id="lsHi" fill="none" stroke="rgba(255,255,255,.2)" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path id="lsPipeL" fill="none" stroke="#36e2a8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path id="lsPipeR" fill="none" stroke="#36e2a8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path id="lsStL" fill="none" stroke="rgba(255,255,255,.55)" stroke-dasharray="2.6 3" stroke-linecap="round"/>
+                    <path id="lsStR" fill="none" stroke="rgba(255,255,255,.55)" stroke-dasharray="2.6 3" stroke-linecap="round"/>
+                    <text class="lp-strap-tx" id="lsText" dy="0.35em"><textPath href="#lsBase" startOffset="14">DANZCLEAN &#9670; DANZCLEAN &#9670; DANZCLEAN &#9670; DANZCLEAN &#9670; DANZCLEAN &#9670; DANZCLEAN &#9670; DANZCLEAN &#9670; DANZCLEAN &#9670; DANZCLEAN &#9670; DANZCLEAN &#9670; DANZCLEAN &#9670; DANZCLEAN &#9670; DANZCLEAN &#9670; DANZCLEAN &#9670; </textPath></text>
+                </g>
+            </svg>
+            <span class="lp-ring" aria-hidden="true"></span>
+            <span class="lp-strap-hit" aria-hidden="true"></span>
+            <div class="lp-hang" id="creatorHang">
+                <div class="lp-clasp" aria-hidden="true"><b class="lp-tab"></b><i class="lp-hook"></i></div>
+                <div class="lp-flip" id="creatorFlip" tabindex="0" role="group" aria-roledescription="kartu yang bisa dibalik" aria-label="Kartu kreator DanzClean. Geser ke kanan atau kiri untuk membalik, atau tekan panah kiri kanan.">
+                    <div class="lp-flip-in">
+
+                        <div class="lp-face lp-front">
+                            <div class="lp-banner">
+                                <span class="lp-banner-fb" aria-hidden="true">DT</span>
+                                <img src="https://raw.githubusercontent.com/xyron11/DB-PHOTO/main/Proyek%20Baru%20226%20%5BBCD92D5%5D.png" alt="Foto Danz Tsuyoi" width="640" height="360" decoding="async" fetchpriority="low" onerror="this.style.display='none'">
+                                <span class="lp-chip">Creator</span>
+                            </div>
+                            <div class="lp-body">
+                                <h3 class="lp-cname">Danz Tsuyoi</h3>
+                                <p class="lp-crole">Pembuat <b>DanzClean</b> &middot; HD Status Uploader</p>
+                                <div class="lp-foot-row">
+                                    <div class="lp-soc-row">
+                                        <a class="lp-soc" href="https://tiktok.com/@nzzrn21dani_editzzz" target="_blank" rel="noopener noreferrer" aria-label="TikTok @nzzrn21dani_editzzz" title="TikTok"><img src="./media/tiktok.png" alt="" width="24" height="24" loading="lazy"></a>
+                                        <a class="lp-soc" href="https://youtube.com/@danzzthumbnail" target="_blank" rel="noopener noreferrer" aria-label="YouTube @danzzthumbnail" title="YouTube"><img src="./media/youtube.png" alt="" width="24" height="24" loading="lazy"></a>
+                                        <a class="lp-soc" href="https://t.me/DanzTsu" target="_blank" rel="noopener noreferrer" aria-label="Telegram @DanzTsu" title="Telegram"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.7c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.1 13.2 1.2 11.7c-1.1-.3-1.1-1 .2-1.6L20.6 2.7c.9-.3 1.7.2 1.3 1.6z"/></svg></a>
+                                    </div>
+                                    <span class="lp-swipe" aria-hidden="true">Geser <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lp-face lp-back">
+                            <span class="lp-chip static">Keunggulan</span>
+                            <h3 class="lp-bt">Kenapa DanzClean?</h3>
+                            <ol class="lp-adv">
+                                <li><span class="lp-adv-n">01</span><div><h4>Video WA tidak pecah atau blur</h4><p>Status tetap jernih dalam kualitas HD.</p></div></li>
+                                <li><span class="lp-adv-n">02</span><div><h4>Mudah digunakan</h4><p>Tampilan simpel, cukup beberapa langkah saja.</p></div></li>
+                                <li><span class="lp-adv-n">03</span><div><h4>Dan masih banyak lagi</h4><p>Termasuk downloader TikTok, Instagram, YouTube, dan Pinterest.</p></div></li>
+                            </ol>
+                            <span class="lp-swipe back" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg> Geser</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="lp-sr" id="creatorLive" aria-live="polite"></p>
+    </div>
+</section>
+</main>
+
+<footer class="lp-foot">
+    <div class="lp-foot-in">
+        <a href="/danzclean" class="lp-logo"><span class="lp-logo-mark"><img src="./media/meta.png" alt="" width="40" height="40" decoding="async"></span>DanzClean</a>
+        <div class="lp-foot-links">
+            <a href="https://whatsapp.com/channel/0029VbCPkeX2UPBEbTumgG2Y" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.84 9.84 0 0 0 12.04 2zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29z"/></svg>Channel WhatsApp</a>
+        </div>
+        <div class="lp-copy">&copy; DanzClean</div>
+    </div>
 </footer>
 
 <script>
@@ -193,27 +281,298 @@ if (localStorage.getItem("danzclean_logged_user")) {
 const slider = document.getElementById("demoSlider");
 const sharp = document.getElementById("demoSharp");
 const handle = document.getElementById("demoHandle");
+const hint = document.getElementById("demoHint");
 
 function updateDemo(val){
-    sharp.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+    sharp.style.clipPath = `inset(0 0 0 ${val}%)`;
     handle.style.left = val + "%";
 }
-slider.addEventListener("input", (e) => updateDemo(e.target.value));
+slider.addEventListener("input", (e) => {
+    updateDemo(e.target.value);
+    if (hint) hint.classList.add("gone");
+});
 updateDemo(50);
 
-const revealEls = [
-    ...document.querySelectorAll(".feature-card"),
-    ...document.querySelectorAll(".step")
-];
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("in");
-            observer.unobserve(entry.target);
-        }
+const creatorFlip = document.getElementById("creatorFlip");
+if (creatorFlip) {
+    const stage = document.getElementById("creatorStage");
+    const hang = document.getElementById("creatorHang");
+    const clasp = hang.querySelector(".lp-clasp");
+    const flipIn = creatorFlip.querySelector(".lp-flip-in");
+    const SVGNS = "http://www.w3.org/2000/svg";
+    const pEdge = document.getElementById("lsEdge"), pBase = document.getElementById("lsBase"), pHi = document.getElementById("lsHi");
+    const pPipeL = document.getElementById("lsPipeL"), pPipeR = document.getElementById("lsPipeR");
+    const pStL = document.getElementById("lsStL"), pStR = document.getElementById("lsStR");
+    const pClip = document.getElementById("lsClipP"), gSegs = document.getElementById("lsSegs");
+    const sText = document.getElementById("lsText");
+    const cFront = creatorFlip.querySelector(".lp-front");
+    const cBack = creatorFlip.querySelector(".lp-back");
+    const live = document.getElementById("creatorLive");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const ANCH_Y = 16, REST = 104, HOOK_Y = 15;
+    const K = 95, C = 5.2;
+    const KD = 330, CD = 7;
+    const G = 2000;
+    const W0 = 5.6, Z0 = 0.11, KAPPA = 0.0012;
+    const KR = 62, CR = 8.5;
+    const MAX_TWIST = 720;
+    const N = 34;
+
+    let x = 0, y = 0, vx = 0, vy = 0, phi = 0, vphi = 0, axs = 0;
+    let rot = 0, vrot = 0, rotBase = 0, rotDrag = 0;
+    let tx = 0, ty = 0, dragging = false, running = false, last = 0, mode = "spring";
+    let T = 0, idleAmp = 0, entered = false, visible = true, showBack = false;
+
+    const segs = [];
+    for (let i = 0; i < N; i++) { const p = document.createElementNS(SVGNS, "path"); p.setAttribute("stroke-linejoin", "round"); gSegs.appendChild(p); segs.push(p); }
+
+    function applyFaces(back) {
+        showBack = back;
+        creatorFlip.classList.toggle("is-flipped", back);
+        clasp.classList.toggle("is-back", back);
+        cFront.inert = back;
+        cBack.inert = !back;
+    }
+    applyFaces(false);
+
+    function flipTo(dir) {
+        let nb = rotBase + dir * 180;
+        if (Math.abs(nb) > MAX_TWIST) nb = rotBase - dir * 180;
+        rotBase = nb;
+        const back = Math.round(rotBase / 180) % 2 !== 0;
+        live.textContent = back ? "Menampilkan keunggulan DanzClean" : "Menampilkan kartu kreator";
+        if (reduce.matches) { rot = rotBase; applyFaces(back); render(); return; }
+        start();
+    }
+
+    let suppressClick = false;
+    creatorFlip.addEventListener("click", (e) => {
+        if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; }
+    }, true);
+
+    creatorFlip.addEventListener("keydown", (e) => {
+        if (e.target !== creatorFlip) return;
+        if (e.key === "ArrowRight") { e.preventDefault(); flipTo(1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); flipTo(-1); }
+        else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flipTo(1); }
     });
-}, { threshold: 0.15 });
-revealEls.forEach(el => observer.observe(el));
+
+    const f1 = (v) => v.toFixed(1);
+    function drawStrap(bx, by) {
+        const ax = stage.clientWidth / 2, ay = ANCH_Y;
+        if (by < ay + 8) { stage.classList.add("no-rope"); return; }
+        stage.classList.remove("no-rope");
+        const dx = bx - ax, dy = by - ay, L = Math.max(1, Math.hypot(dx, dy));
+        const slack = Math.max(0, REST - L);
+        const s = slack > 0 ? 0.7 * Math.sqrt(Math.max(0, REST * REST - L * L)) : 0;
+        const qx = (ax + bx) / 2 - vx * 0.008 + s * 0.35;
+        const qy = (ay + by) / 2 + s * 0.6;
+        const w = L > REST ? Math.max(11, 20 * Math.pow(REST / L, 0.75)) : 20, hw = w / 2;
+        const th = rot * Math.PI / 180;
+        const P = [], NX = [], NY = [], CS = [];
+        for (let i = 0; i <= N; i++) {
+            const t = i / N, m = 1 - t;
+            const px = m * m * ax + 2 * m * t * qx + t * t * bx, py = m * m * ay + 2 * m * t * qy + t * t * by;
+            const tdx = 2 * m * (qx - ax) + 2 * t * (bx - qx), tdy = 2 * m * (qy - ay) + 2 * t * (by - qy);
+            const l = Math.hypot(tdx, tdy) || 1;
+            P.push([px, py]); NX.push(-tdy / l); NY.push(tdx / l);
+            const tt = t * t * (3 - 2 * t) * 0.65 + t * 0.35;
+            CS.push(Math.cos(th * tt));
+        }
+        const off = (k, i) => f1(P[i][0] + NX[i] * k * CS[i]) + " " + f1(P[i][1] + NY[i] * k * CS[i]);
+        const line = (k) => { let d = "M" + off(k, 0); for (let i = 1; i <= N; i++) d += "L" + off(k, i); return d; };
+
+        let out = "M" + off(hw, 0);
+        for (let i = 1; i <= N; i++) out += "L" + off(hw, i);
+        for (let i = N; i >= 0; i--) out += "L" + off(-hw, i);
+        pEdge.setAttribute("d", out + "Z"); pEdge.setAttribute("stroke-width", "3.4");
+
+        let clip = "";
+        for (let i = 0; i < N; i++) {
+            const cm = (CS[i] + CS[i + 1]) / 2, a = Math.abs(cm), sh = 0.5 + 0.5 * a;
+            const d = "M" + off(hw, i) + "L" + off(hw, i + 1) + "L" + off(-hw, i + 1) + "L" + off(-hw, i) + "Z";
+            const col = cm >= 0
+                ? "rgb(" + Math.round(44 * sh) + "," + Math.round(88 * sh) + "," + Math.round(244 * sh) + ")"
+                : "rgb(" + Math.round(36 * sh) + "," + Math.round(62 * sh) + "," + Math.round(170 * sh) + ")";
+            segs[i].setAttribute("d", d); segs[i].setAttribute("fill", col);
+            segs[i].setAttribute("stroke", col); segs[i].setAttribute("stroke-width", "0.8");
+            if (cm > 0.05) clip += d;
+        }
+        pClip.setAttribute("d", clip || "M0 0Z");
+
+        pBase.setAttribute("d", line(0));
+        pHi.setAttribute("d", line(-w * 0.16)); pHi.setAttribute("stroke-width", f1(w * 0.32));
+        pPipeL.setAttribute("d", line(-(hw - 1.2))); pPipeL.setAttribute("stroke-width", "1.3");
+        pPipeR.setAttribute("d", line(hw - 1.2)); pPipeR.setAttribute("stroke-width", "1.3");
+        pStL.setAttribute("d", line(-(hw - 3.6))); pStL.setAttribute("stroke-width", "0.8");
+        pStR.setAttribute("d", line(hw - 3.6)); pStR.setAttribute("stroke-width", "0.8");
+        sText.setAttribute("font-size", f1(Math.max(5, w * 0.4)));
+    }
+    function render() {
+        hang.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0) rotate(" + phi.toFixed(4) + "rad)";
+        flipIn.style.transform = "rotateY(" + rot.toFixed(2) + "deg)";
+        clasp.style.transform = "perspective(260px) rotateY(" + rot.toFixed(2) + "deg)";
+        const back = Math.cos(rot * Math.PI / 180) < 0;
+        if (back !== showBack) applyFaces(back);
+        if (stage.classList.contains("is-pre")) return;
+
+        drawStrap(hang.offsetLeft + hang.offsetWidth / 2 + x, hang.offsetTop + HOOK_Y + y);
+    }
+    function step(now) {
+        let dt = (now - last) / 1000; last = now;
+        if (dt > 0.05) dt = 0.05;
+        if (dt <= 0) { requestAnimationFrame(step); return; }
+        const idle = entered && !reduce.matches;
+        const n = Math.max(1, Math.ceil(dt / 0.008)), h = dt / n;
+        for (let i = 0; i < n; i++) {
+            T += h;
+            if (idle && mode === "spring") idleAmp = Math.min(1, idleAmp + h * 0.6);
+            const A = idleAmp;
+
+            const ix = (4.5 * Math.sin(T * 0.78) + 1.6 * Math.sin(T * 1.93 + 0.7)) * A;
+            const iy = (2.6 * Math.sin(T * 1.27 + 0.4)) * A;
+            const ip = (0.032 * Math.sin(T * 0.93 + 1.2) + 0.012 * Math.sin(T * 2.1)) * A;
+            const ir = (7 * Math.sin(T * 0.52) + 2.5 * Math.sin(T * 1.37 + 2)) * A;
+            let acc = 0;
+            if (dragging) {
+                const f = 1 - Math.exp(-h * 26);
+                const nx = x + (tx - x) * f, ny = y + (ty - y) * f;
+                const nvx = (nx - x) / h, nvy = (ny - y) / h;
+                acc = (nvx - vx) / h; vx = nvx; vy = nvy; x = nx; y = ny;
+            } else if (mode === "fall") {
+                vy += G * h; y += vy * h; x += vx * h;
+                if (y >= 0) {
+                    y = 0; mode = "drop";
+                    vphi += 1.5; vrot += 260;
+                    vy *= 0.55;
+                }
+            } else {
+                const k = mode === "drop" ? KD : K, c = mode === "drop" ? CD : C;
+                const ax = -k * (x - ix) - c * vx, ay = -k * (y - iy) - c * vy;
+                vx += ax * h; vy += ay * h; x += vx * h; y += vy * h; acc = ax;
+                if (mode === "drop" && Math.abs(y) < 2 && Math.abs(vy) < 45) mode = "spring";
+            }
+            axs += (acc - axs) * Math.min(1, h * 40);
+            const ap = -W0 * W0 * (phi - ip) - 2 * Z0 * W0 * vphi + KAPPA * axs;
+            vphi += ap * h; phi += vphi * h;
+            if (phi > 0.7) { phi = 0.7; vphi *= -0.3; } else if (phi < -0.7) { phi = -0.7; vphi *= -0.3; }
+
+            if (dragging) {
+                const tgt = rotBase + rotDrag;
+                rot += (tgt - rot) * (1 - Math.exp(-h * 22)); vrot = 0;
+            } else {
+                const ar = -KR * (rot - (rotBase + ir)) - CR * vrot;
+                vrot += ar * h; rot += vrot * h;
+            }
+        }
+        render();
+        const still = Math.abs(x) < 0.15 && Math.abs(y) < 0.15 && Math.abs(vx) < 1.5 && Math.abs(vy) < 1.5 &&
+            Math.abs(phi) < 0.002 && Math.abs(vphi) < 0.03 && Math.abs(rot - rotBase) < 0.1 && Math.abs(vrot) < 0.5;
+        if (!dragging && mode !== "fall" && ((!idle && still) || !visible)) {
+            if (!idle && still) { x = y = vx = vy = phi = vphi = axs = vrot = 0; rot = rotBase; render(); }
+            running = false; return;
+        }
+        requestAnimationFrame(step);
+    }
+    function start() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); } }
+
+    const rub = (v, R) => Math.sign(v) * R * (1 - Math.exp(-Math.abs(v) / R));
+
+    let tracking = false, pid = null, sx = 0, sy = 0, dX = 0, dY = 0, free = false, samples = [];
+    stage.addEventListener("pointerdown", (e) => {
+        if (reduce.matches || tracking || stage.classList.contains("is-pre")) return;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (e.target.closest("a") || !e.target.closest(".lp-hang, .lp-strap-hit")) return;
+        tracking = true; dragging = false; pid = e.pointerId;
+        sx = e.clientX; sy = e.clientY; dX = 0; dY = 0;
+        free = e.pointerType !== "touch" || !!e.target.closest(".lp-clasp, .lp-strap-hit");
+        samples = [{ t: performance.now(), x: sx }];
+    });
+    stage.addEventListener("pointermove", (e) => {
+        if (!tracking || e.pointerId !== pid) return;
+        const mx = e.clientX - sx, my = e.clientY - sy;
+        if (!dragging) {
+            const ok = free ? Math.hypot(mx, my) > 6 : (Math.abs(mx) > 6 && Math.abs(mx) > Math.abs(my));
+            if (!ok) { if (!free && Math.abs(my) > 10) tracking = false; return; }
+            dragging = true;
+            if (mode === "fall") mode = "spring";
+            try { stage.setPointerCapture(pid); } catch (_) {}
+            stage.classList.add("is-grab");
+            start();
+        }
+        dX = mx; dY = my;
+        tx = rub(mx, 85);
+        ty = my > 0 ? rub(my, 140) : rub(my, 26);
+
+        const W = creatorFlip.getBoundingClientRect().width || 320;
+        rotDrag = Math.abs(mx) > Math.abs(my) ? rub(mx / W * 150, 70) : 0;
+        const now = performance.now();
+        samples.push({ t: now, x: e.clientX });
+        while (samples.length > 1 && now - samples[0].t > 90) samples.shift();
+    });
+    function release(cancel) {
+        if (!tracking) return;
+        tracking = false;
+        if (!dragging) return;
+        dragging = false;
+        stage.classList.remove("is-grab");
+        try { stage.releasePointerCapture(pid); } catch (_) {}
+        suppressClick = true;
+        setTimeout(() => { suppressClick = false; }, 80);
+        let v = 0;
+        if (samples.length > 1) { const a = samples[0], b = samples[samples.length - 1]; v = (b.x - a.x) / Math.max(1, b.t - a.t); }
+        const W = creatorFlip.getBoundingClientRect().width || 320;
+        const horiz = Math.abs(dX) > Math.abs(dY) * 1.1;
+        rotDrag = 0;
+        if (!cancel && horiz && (Math.abs(dX) > W * 0.28 || (Math.abs(v) > 0.55 && Math.abs(dX) > 28))) {
+            const before = rotBase;
+            flipTo(dX > 0 ? 1 : -1);
+            vrot += (rotBase - before) * 1.2;
+        }
+        start();
+    }
+    stage.addEventListener("pointerup", () => release(false));
+    stage.addEventListener("pointercancel", () => release(true));
+
+    function enter() {
+        stage.classList.remove("is-pre");
+        entered = true;
+        if (reduce.matches) { x = y = 0; render(); return; }
+        const top = stage.getBoundingClientRect().top;
+        y = -Math.min(1700, Math.max(hang.offsetHeight + 180, top + hang.offsetTop + hang.offsetHeight + 40));
+        vy = 0; vx = 40; mode = "fall";
+        render(); start();
+    }
+    if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((en) => {
+            if (en[0].isIntersecting) { io.disconnect(); setTimeout(enter, 120); }
+        }, { threshold: 0.3 });
+        io.observe(stage);
+
+        new IntersectionObserver((en) => {
+            visible = en[0].isIntersecting;
+            if (visible && entered) start();
+        }, { threshold: 0 }).observe(stage);
+    } else { enter(); }
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && entered && visible) start(); });
+    if ("ResizeObserver" in window) new ResizeObserver(() => render()).observe(stage);
+}
+
+const revealEls = document.querySelectorAll(".lp-rv");
+if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("in");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+} else {
+    revealEls.forEach(el => el.classList.add("in"));
+}
 </script>
 
 </body>
