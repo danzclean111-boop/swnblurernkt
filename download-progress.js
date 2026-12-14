@@ -3,7 +3,6 @@
 window.forceDownload = async function (fileUrl, fileName, btn) {
     if (btn.dataset.busy) return;
     btn.dataset.busy = "1";
-    btn.disabled = true;
     const label = btn.innerText;
 
     function save(href, name) {
@@ -40,8 +39,10 @@ window.forceDownload = async function (fileUrl, fileName, btn) {
             if (total) {
                 const percent = Math.min(100, Math.floor((loaded / total) * 100));
                 btn.innerText = "Mengunduh " + percent + "%";
+                // Bagian yang sudah terunduh hijau tua, sisanya hijau muda.
                 btn.style.backgroundImage =
-                    "linear-gradient(90deg, rgba(0,0,0,.25) " + percent + "%, transparent " + percent + "%)";
+                    "linear-gradient(90deg, #2fd19b " + percent + "%, #a9efd6 " + percent + "%)";
+                btn.style.color = "#05231a";
             } else {
                 btn.innerText = "Mengunduh " + (loaded / 1048576).toFixed(1) + " MB";
             }
@@ -62,7 +63,7 @@ window.forceDownload = async function (fileUrl, fileName, btn) {
     setTimeout(() => {
         btn.innerText = label;
         btn.style.backgroundImage = "";
-        btn.disabled = false;
+        btn.style.color = "";
         delete btn.dataset.busy;
     }, 2000);
 };
