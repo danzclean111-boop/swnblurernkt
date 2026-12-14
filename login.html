@@ -806,15 +806,11 @@
             const meta = snap.val() || {};
             const now = Date.now();
             const cooldownMs = 60 * 1000; 
+            const maxClicks = 2; // boleh kirim 2x, setelah itu baru cooldown
 
-            if (meta.lastSentAt && (now - meta.lastSentAt) < cooldownMs) {
+            if (meta.lastSentAt && (now - meta.lastSentAt) < cooldownMs && (meta.countToday || 0) >= maxClicks) {
                 const wait = Math.ceil((cooldownMs - (now - meta.lastSentAt)) / 1000);
                 return { allowed: false, message: `Tunggu ${wait} detik sebelum minta kode OTP lagi.` };
-            }
-
-            const todayKey = new Date().toISOString().slice(0, 10);
-            if (meta.dateKey === todayKey && (meta.countToday || 0) >= 5) {
-                return { allowed: false, message: "Kamu sudah minta kode OTP 5 kali hari ini. Coba lagi besok." };
             }
 
             return { allowed: true };
@@ -825,7 +821,9 @@
             const meta = snap.val() || {};
             const now = Date.now();
             const todayKey = new Date().toISOString().slice(0, 10);
-            const countToday = meta.dateKey === todayKey ? (meta.countToday || 0) + 1 : 1;
+            // countToday = jumlah kirim beruntun, mulai dari 1 lagi setelah cooldown lewat
+            const stillInWindow = meta.lastSentAt && (now - meta.lastSentAt) < 60 * 1000;
+            const countToday = stillInWindow && (meta.countToday || 0) < 2 ? (meta.countToday || 0) + 1 : 1;
 
             await db.ref("manual_users/" + uid + "/otpMeta").set({
                 lastSentAt: now,
