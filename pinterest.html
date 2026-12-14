@@ -96,7 +96,7 @@
             resultDiv.innerHTML = '<p class="dl-msg">Mengambil data Pinterest...</p>';
 
             try {
-                const targetApi = `${YT_API}/pinterest?url=${encodeURIComponent(url)}`;
+                const targetApi = `${YTDL_API}/pinterest?url=${encodeURIComponent(url)}`;
                 const response = await fetch(targetApi);
                 const data = await response.json();
 
