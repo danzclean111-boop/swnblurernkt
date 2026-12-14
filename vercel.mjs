@@ -1,6 +1,4 @@
-// Alamat VPS diambil dari Environment Variable VPS_API di Vercel.
-// Kalau variable kosong, dipakai alamat bawaan di bawah.
-const VPS_API = (process.env.VPS_API || "http://danz-api-all.arisu.biz.id:10547").trim().replace(/\/+$/, "");
+const DANZ_API = (process.env.DANZ_API || "http://danz-api-all.arisu.biz.id:10547").trim().replace(/\/+$/, "");
 
 export const config = {
   "cleanUrls": true,
@@ -25,7 +23,7 @@ export const config = {
     },
     {
       "source": "/vps/:path*",
-      "destination": `${VPS_API}/:path*`
+      "destination": `${DANZ_API}/:path*`
     }
   ]
 };
