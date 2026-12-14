@@ -115,7 +115,7 @@
             resultDiv.innerHTML = '<p class="dl-msg">Mengambil data video...</p>';
 
             try {
-                const targetApi = `${YT_API}/ytmp4?url=${encodeURIComponent(url)}`;
+                const targetApi = `${YTDL_API}/ytmp4?url=${encodeURIComponent(url)}`;
                 const response = await fetch(targetApi);
                 const data = await response.json();
 
@@ -152,7 +152,7 @@
 
             try {
                 const endpoint = format === 'mp3' ? 'ytmp3' : 'ytmp4';
-                const targetApi = `${YT_API}/${endpoint}?url=${encodeURIComponent(currentYtUrl)}`;
+                const targetApi = `${YTDL_API}/${endpoint}?url=${encodeURIComponent(currentYtUrl)}`;
                 const response = await fetch(targetApi);
                 const data = await response.json();
 
