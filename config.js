@@ -1,11 +1,11 @@
 const API = "https://danz-api.arisu.biz.id:10497";
-const DOWNLOAD_API = "downloadmediaaa-production.up.railway.app";
+const DOWNLOAD_API = "/vps";
 const YT_API = "https://api.azbry.com/api/download";
-const EMAIL_API = "https://snsndkskkd-production.up.railway.app/send-email";
+const EMAIL_API = "/vps/send-email";
 const PRESET_SEARCH_API = "https://presetsearch-production.up.railway.app/api/tiktok";
 const TIKTOK_HD_API = "https://hdtikokjsjs-production.up.railway.app";
 const TIKTOK_HD_MAX_MB = 200; 
-const CS_API = "https://gmmitu-production.up.railway.app/api/send-gemini";
+const CS_API = "/vps/api/send-gemini";
 
 const CS_SYSTEM_PROMPT = `
 Kamu adalah "DanzClean Support", asisten customer service resmi untuk
