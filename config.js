@@ -1,6 +1,5 @@
 const API = "https://danz-api.arisu.biz.id:10497";
 const DOWNLOAD_API = "/vps";
-const YT_API = "https://api.azbry.com/api/download";
 const YTDL_API = "/vps/api";
 const EMAIL_API = "/vps/send-email";
 const PRESET_SEARCH_API = "https://presetsearch-production.up.railway.app/api/tiktok";
