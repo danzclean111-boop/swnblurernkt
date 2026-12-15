@@ -23,7 +23,7 @@
             width: 100%;
             max-width: 600px;
             margin: 0 auto;
-            padding: 140px 16px 40px;
+            padding: 140px 16px calc(var(--dock-clear, 120px) + 28px);
             position: relative;
             z-index: 1;
             text-align: left;
@@ -1068,6 +1068,10 @@
                     t.textContent = String(p.type).toUpperCase();
                     badges.appendChild(t);
                 }
+                [p.ratio, p.size].forEach(function (label) {
+                    if (!label) return;
+                    badges.appendChild(el("span", "sp-badge", String(label)));
+                });
                 if (p.verified) {
                     const v = el("span", "sp-badge sp-verified");
                     v.appendChild(icon("shield"));
@@ -1215,10 +1219,7 @@
                 const chips = el("div", "sp-chips");
                 const items = [
                     ["Deskripsi", !!s.description],
-                    ["Bio kreator", !!s.bio],
-                    ["Halaman link bio", !!s.bioLinkPage],
-                    [(s.comments || 0) + " komentar", (s.comments || 0) > 0],
-                    [(s.replies || 0) + " balasan", (s.replies || 0) > 0]
+                    [(s.comments || 0) + " komentar", (s.comments || 0) > 0]
                 ];
                 items.forEach(it => {
                     const c = el("span", "sp-chip" + (it[1] ? "" : " sp-off"));
