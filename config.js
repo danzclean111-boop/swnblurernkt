@@ -1,9 +1,10 @@
 const API = "https://danz-api.arisu.biz.id:10497";
 const DOWNLOAD_API = "/vps";
+const YT_API = "https://api.azbry.com/api/download";
 const YTDL_API = "/vps/api";
 const EMAIL_API = "/vps/send-email";
 const PRESET_SEARCH_API = "https://presetsearch-production.up.railway.app/api/tiktok";
-const TIKTOK_HD_API = "https://hdtikokjsjs-production.up.railway.app";
+const TIKTOK_HD_API = "/vps/hd";
 const TIKTOK_HD_MAX_MB = 200; 
 const CS_API = "/vps/api/send-gemini";
 
