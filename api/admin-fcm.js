@@ -21,6 +21,18 @@ module.exports = async (req, res) => {
   try {
     init();
 
+    const input = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+    if (input.chat) {
+      const to = String(input.chat);
+      if (!/^(admin|u_[A-Za-z0-9_.~-]{1,128})$/.test(to)) return res.status(400).json({ error: 'tujuan tidak valid' });
+      await admin.messaging().send({
+        topic: 'chat_' + to,
+        data: { type: 'chat' },
+        android: { priority: 'high', ttl: 24 * 60 * 60 * 1000 },
+      });
+      return res.status(200).json({ ok: true });
+    }
+
     const auth = req.headers.authorization || '';
     const idToken = auth.startsWith('Bearer ') ? auth.slice(7) : '';
     if (!idToken) return res.status(401).json({ error: 'Belum login' });
