@@ -752,6 +752,16 @@
 
         setAuthMode("login");
 
+        async function resetApi(data) {
+            const res = await fetch("/api/reset-password", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            });
+            const out = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(out.error || "Gagal memproses");
+        }
+
         async function checkResetLinkOnLoad() {
             const params = new URLSearchParams(window.location.search);
             const token = params.get("reset");
@@ -759,18 +769,15 @@
             if (!token || !uid) return;
 
             try {
-                const snap = await db.ref("manual_users/" + uid).once("value");
-                const data = snap.val();
-
-                if (!data || data.resetToken !== token || !data.resetTokenExpiry || Date.now() > data.resetTokenExpiry) {
-                    showModal("error", "Link Tidak Valid", "Link reset password sudah kadaluarsa atau tidak valid. Silakan minta link baru lewat 'Lupa password?'.");
-                    if (window.history.replaceState) {
-                        window.history.replaceState({}, document.title, window.location.pathname);
-                    }
+                try {
+                    await resetApi({ action: "check", uid, token });
+                } catch (e) {
+                    showModal("error", "Link Tidak Valid", e.message);
+                    window.history.replaceState({}, document.title, window.location.pathname);
                     return;
                 }
 
-                tempForgotUser = { uid, data };
+                tempForgotUser = { uid, token };
                 expandCard.classList.add("active");
                 showForgotStep("stepNewPasswordForm");
             } catch (err) {
@@ -903,23 +910,7 @@
                     return;
                 }
 
-                const cooldownCheck = await canSendOtp(found.uid);
-                if (!cooldownCheck.allowed) {
-                    showModal("warning", "Tunggu Sebentar", cooldownCheck.message);
-                    return;
-                }
-
-                const token = generateResetToken();
-                const expiry = Date.now() + 30 * 60 * 1000; 
-                await db.ref("manual_users/" + found.uid).update({
-                    resetToken: token,
-                    resetTokenExpiry: expiry
-                });
-                await recordOtpSent(found.uid);
-
-                const resetLink = window.location.origin + window.location.pathname
-                    + "?reset=" + token + "&uid=" + found.uid;
-                await sendResetPasswordEmail(email, found.data.username, resetLink);
+                await resetApi({ action: "request", email });
 
                 backToLoginAfterForgot();
                 showModal("success", "Link Reset Terkirim!", `Silakan cek inbox (atau folder spam) di ${email} dan klik link untuk membuat password baru. Link berlaku 30 menit.`);
@@ -949,12 +940,7 @@
             const btn = document.getElementById("btnSubmitNewPassword");
             btn.disabled = true;
             try {
-                const newHash = await hashPassword(newPassword);
-                await db.ref("manual_users/" + tempForgotUser.uid).update({
-                    passwordHash: newHash,
-                    resetToken: null,
-                    resetTokenExpiry: null
-                });
+                await resetApi({ action: "confirm", uid: tempForgotUser.uid, token: tempForgotUser.token, newPassword });
 
                 tempForgotUser = null;
 
