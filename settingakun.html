@@ -55,6 +55,8 @@
                 </div>
 
                 <div class="form-group-setting" id="passwordGroup">
+                    <label>Password Saat Ini</label>
+                    <input type="password" id="setOldPassword" placeholder="Wajib jika ganti password" autocomplete="current-password">
                     <label>Password Baru (Kosongkan jika tidak mau ubah)</label>
                     <input type="password" id="setPassword" placeholder="••••••••">
                 </div>
@@ -374,7 +376,11 @@
                     saveBtnPre.disabled = false;
                     return;
                 }
-                updateData.passwordHash = await hashPassword(newPassword);
+                if (!document.getElementById("setOldPassword").value) {
+                    showModal("warning", "Password Saat Ini", "Isi password saat ini untuk mengganti password.");
+                    saveBtnPre.disabled = false;
+                    return;
+                }
             }
 
             const saveBtn = document.getElementById("btnSaveSetting");
@@ -384,8 +390,19 @@
             saveBtnText.textContent = "MENYIMPAN...";
 
             try {
+                if (loggedUser.loginType !== "google" && newPassword) {
+                    const res = await fetch("/api/change-password", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ uid: loggedUser.uid, oldPassword: document.getElementById("setOldPassword").value, newPassword })
+                    });
+                    const out = await res.json().catch(() => ({}));
+                    if (!res.ok) throw new Error(out.error || "Gagal mengganti password");
+                    document.getElementById("setOldPassword").value = "";
+                    document.getElementById("setPassword").value = "";
+                }
                 await db.ref(dbPath).update(updateData);
-                
+
                 loggedUser.username = newUsername;
                 loggedUser.phone = newPhone;
                 localStorage.setItem("danzclean_logged_user", JSON.stringify(loggedUser));
