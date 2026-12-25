@@ -188,26 +188,32 @@
             warningEl.classList.toggle("show", show);
         }
 
-        async function checkUsernameTaken(username, excludeUid) {
-            const [usersSnap, manualSnap] = await Promise.all([
-                db.ref("users").orderByChild("username").equalTo(username).once("value"),
-                db.ref("manual_users").orderByChild("username").equalTo(username).once("value")
-            ]);
-            let taken = false;
-            usersSnap.forEach(child => { if (child.key !== excludeUid) taken = true; });
-            manualSnap.forEach(child => { if (child.key !== excludeUid) taken = true; });
-            return taken;
+        async function dzApi(action, data) {
+            const res = await fetch("/api/account", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action, ...data })
+            });
+            const out = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(out.error || "Gagal memproses");
+            return out;
         }
 
-        async function checkPhoneTaken(phone, excludeUid) {
-            const [usersSnap, manualSnap] = await Promise.all([
-                db.ref("users").orderByChild("phone").equalTo(phone).once("value"),
-                db.ref("manual_users").orderByChild("phone").equalTo(phone).once("value")
-            ]);
-            let taken = false;
-            usersSnap.forEach(child => { if (child.key !== excludeUid) taken = true; });
-            manualSnap.forEach(child => { if (child.key !== excludeUid) taken = true; });
-            return taken;
+        async function authData() {
+            if (loggedUser.token) return { token: loggedUser.token };
+            const user = await new Promise((done) => {
+                const stop = firebase.auth().onAuthStateChanged((u) => { stop(); done(u); });
+            });
+            if (!user) throw new Error("Sesi berakhir. Keluar lalu masuk lagi.");
+            return { idToken: await user.getIdToken() };
+        }
+
+        async function checkUsernameTaken(username, exclude) {
+            return (await dzApi("check", { field: "username", value: username, exclude })).taken;
+        }
+
+        async function checkPhoneTaken(phone, exclude) {
+            return (await dzApi("check", { field: "phone", value: phone, exclude })).taken;
         }
 
         const settingBlockState = { usernameInvalid: false, phoneInvalid: false };
@@ -362,12 +368,9 @@
                 return;
             }
 
-            const dbPath = loggedUser.loginType === "google" ? "users/" + loggedUser.uid : "manual_users/" + loggedUser.uid;
-            
             let updateData = {
                 username: newUsername,
-                phone: newPhone,
-                photo: loggedUser.photo || ""
+                phone: newPhone
             };
 
             if (loggedUser.loginType !== "google" && newPassword) {
@@ -391,17 +394,13 @@
 
             try {
                 if (loggedUser.loginType !== "google" && newPassword) {
-                    const res = await fetch("/api/change-password", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ uid: loggedUser.uid, oldPassword: document.getElementById("setOldPassword").value, newPassword })
-                    });
-                    const out = await res.json().catch(() => ({}));
-                    if (!res.ok) throw new Error(out.error || "Gagal mengganti password");
+                    const out = await dzApi("password", { ...(await authData()), oldPassword: document.getElementById("setOldPassword").value, newPassword });
+                    loggedUser.token = out.session.token;
+                    localStorage.setItem("danzclean_logged_user", JSON.stringify(loggedUser));
                     document.getElementById("setOldPassword").value = "";
                     document.getElementById("setPassword").value = "";
                 }
-                await db.ref(dbPath).update(updateData);
+                await dzApi("update", { ...(await authData()), ...updateData });
 
                 loggedUser.username = newUsername;
                 loggedUser.phone = newPhone;
@@ -423,9 +422,8 @@
                     confirmBtn.disabled = true;
                     confirmBtn.textContent = "MENGHAPUS...";
                 }
-                const dbPath = loggedUser.loginType === "google" ? "users/" + loggedUser.uid : "manual_users/" + loggedUser.uid;
                 try {
-                    await db.ref(dbPath).remove();
+                    await dzApi("delete", await authData());
                     localStorage.removeItem("danzclean_logged_user");
                     localStorage.removeItem("isOwner");
                     window.location.replace("/login.html");
