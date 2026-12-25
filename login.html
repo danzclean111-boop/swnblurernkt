@@ -252,26 +252,6 @@
             return new Error((errData && errData.error) || (errData && errData.message) || "Gagal mengirim email. Coba lagi.");
         }
 
-        async function sendOtpEmail(targetEmail, targetName, otpCode) {
-            const response = await fetch(EMAIL_API, {
-                method: "POST",
-                headers: { "content-type": "application/json" },
-                body: JSON.stringify({
-                    type: "otp",
-                    targetEmail,
-                    targetName,
-                    otpCode
-                })
-            });
-
-            if (!response.ok) {
-                const errData = await response.json().catch(() => ({}));
-                throw buildBrevoErrorMessage(errData);
-            }
-
-            return response.json();
-        }
-
         async function sendResetPasswordEmail(targetEmail, targetName, resetLink) {
             const response = await fetch(EMAIL_API, {
                 method: "POST",
@@ -298,15 +278,8 @@
             return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
         }
 
-        let generatedOtp = null;
         let tempUserData = null;
         let tempGoogleUser = null;
-
-        async function hashPassword(pw) {
-            const enc = new TextEncoder().encode(pw);
-            const hashBuffer = await crypto.subtle.digest('SHA-256', enc);
-            return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
-        }
 
         const expandCard = document.getElementById("expandCard");
         document.getElementById("expandTrigger").addEventListener("click", () => {
@@ -339,27 +312,10 @@
                 .then(async (result) => {
                     const user = result.user;
 
-                    const userSnap = await db.ref("users/" + user.uid).once("value");
-                    if (userSnap.exists() && userSnap.val().phone) {
-                        const sessionData = userSnap.val();
+                    const { session: sessionData } = await dzApi("google", { idToken: await user.getIdToken() });
+                    if (sessionData) {
                         localStorage.setItem("danzclean_logged_user", JSON.stringify(sessionData));
                         showModal("success", "Login Berhasil!", "Selamat datang kembali, " + sessionData.username);
-                        setTimeout(() => {
-                            window.location.href = "/";
-                        }, 1000);
-                        return;
-                    }
-
-                    const matchedManual = await findManualUserByIdentifier(user.email);
-                    if (matchedManual) {
-                        
-                        db.ref("manual_users/" + matchedManual.uid + "/googleUid").set(user.uid).catch(() => {});
-
-                        const sessionData = { ...matchedManual.data };
-                        delete sessionData.passwordHash;
-                        localStorage.setItem("danzclean_logged_user", JSON.stringify(sessionData));
-
-                        showModal("success", "Login Berhasil!", "Akun ini sudah terdaftar manual, langsung masuk sebagai " + sessionData.username);
                         setTimeout(() => {
                             window.location.href = "/";
                         }, 1000);
@@ -416,25 +372,11 @@
             submitBtn.disabled = true;
 
             try {
-                const phoneAlreadyExists = await checkPhoneExists(cleanedPhone);
-                if (phoneAlreadyExists) {
-                    showModal("warning", "Nomor Sudah Terdaftar", "Nomor WhatsApp/HP yang kamu masukkan sudah digunakan akun lain. Silakan gunakan nomor lain.");
-                    phoneInputEl.focus();
-                    submitBtn.disabled = false;
-                    return;
-                }
-
-                const sessionData = {
-                    uid: tempGoogleUser.uid,
+                const { session: sessionData } = await dzApi("googleRegister", {
+                    idToken: await tempGoogleUser.getIdToken(),
                     username: customUsername,
-                    email: tempGoogleUser.email,
-                    phone: cleanedPhone,
-                    photo: tempGoogleUser.photoURL || '',
-                    loginType: 'google',
-                    timestamp: Date.now()
-                };
-
-                await db.ref("users/" + tempGoogleUser.uid).set(sessionData);
+                    phone: cleanedPhone
+                });
                 localStorage.setItem("danzclean_logged_user", JSON.stringify(sessionData));
 
                 showModal("success", "Login Berhasil!", "Selamat datang, " + sessionData.username);
@@ -448,54 +390,31 @@
             }
         });
 
+        async function dzApi(action, data) {
+            const res = await fetch("/api/account", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action, ...data })
+            });
+            const out = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(out.error || "Gagal memproses");
+            return out;
+        }
+
+        async function checkPhoneExists(value) {
+            return (await dzApi("check", { field: "phone", value })).taken;
+        }
+
+        async function checkUsernameExists(value) {
+            return (await dzApi("check", { field: "username", value })).taken;
+        }
+
+        async function checkEmailExists(value) {
+            return (await dzApi("check", { field: "email", value })).taken;
+        }
+
         let authMode = "login"; 
 
-        function idVariants(v) {
-            const t = String(v || "").trim();
-            const l = t.toLowerCase();
-            const c = l.charAt(0).toUpperCase() + l.slice(1);
-            return Array.from(new Set([t, l, t.toUpperCase(), c])).filter(Boolean);
-        }
-
-        async function lookupInTable(table, identifier) {
-            const idLower = String(identifier || "").trim().toLowerCase();
-            if (!idLower) return null;
-            const found = {};
-            const jobs = [];
-            ["email", "username"].forEach((field) => {
-                idVariants(identifier).forEach((val) => {
-                    jobs.push(
-                        db.ref(table).orderByChild(field).equalTo(val).once("value")
-                            .then((snap) => { snap.forEach((ch) => { found[ch.key] = ch.val(); }); })
-                            .catch((err) => { console.error("lookup " + table + "." + field, err); })
-                    );
-                });
-            });
-            await Promise.all(jobs);
-            for (const key of Object.keys(found)) {
-                const data = found[key] || {};
-                const emailMatch = data.email && data.email.trim().toLowerCase() === idLower;
-                const usernameMatch = data.username && data.username.trim().toLowerCase() === idLower;
-                if (emailMatch || usernameMatch) return { uid: key, data };
-            }
-            return null;
-        }
-
-        async function findManualUserByIdentifier(identifier) {
-            if (!identifier) return null;
-            return lookupInTable("manual_users", identifier);
-        }
-
-        async function findAnyUserByIdentifier(identifier) {
-            if (!identifier) return null;
-            const [u, m] = await Promise.all([
-                lookupInTable("users", identifier),
-                lookupInTable("manual_users", identifier)
-            ]);
-            if (u) return { uid: u.uid, data: u.data, table: "users" };
-            if (m) return { uid: m.uid, data: m.data, table: "manual_users" };
-            return null;
-        }
 
         function showOtpStep(targetEmail) {
             document.getElementById("displayTargetEmail").innerText = targetEmail;
@@ -582,25 +501,7 @@
             clearLoginInlineError();
             if (triggerBtn) triggerBtn.disabled = true;
             try {
-                const found = await findAnyUserByIdentifier(identifier);
-                if (!found) {
-                    showLoginInlineError("Email/Username belum terdaftar.");
-                    return;
-                }
-
-                if (found.table === "users" && !found.data.passwordHash) {
-                    showLoginInlineError("Akun ini terdaftar lewat Google. Silakan gunakan tombol 'Lanjutkan dengan Google' di atas.");
-                    return;
-                }
-
-                const hashedInput = await hashPassword(password);
-                if (found.data.passwordHash !== hashedInput) {
-                    showLoginInlineError("Password yang kamu masukkan salah.");
-                    return;
-                }
-
-                const sessionData = { ...found.data, timestamp: Date.now() };
-                delete sessionData.passwordHash;
+                const { session: sessionData } = await dzApi("login", { identifier, password });
                 localStorage.setItem("danzclean_logged_user", JSON.stringify(sessionData));
 
                 showModal("success", "Login Berhasil!", "Selamat datang kembali, " + sessionData.username);
@@ -648,31 +549,8 @@
 
             if (triggerBtn) triggerBtn.disabled = true;
             try {
-                const [existingByEmail, existingByUsername, phoneAlreadyExists] = await Promise.all([
-                    findAnyUserByIdentifier(email),
-                    findAnyUserByIdentifier(username),
-                    checkPhoneExists(cleanedPhone)
-                ]);
-                const existingMatch = existingByEmail || existingByUsername;
-                if (existingMatch) {
-                    if (existingMatch.table === "users") {
-                        showModal("warning", "Sudah Terdaftar via Google", "Email atau username ini sudah dipakai akun Google. Silakan tekan tombol 'Lanjutkan dengan Google' untuk masuk ke akun yang sama.");
-                    } else {
-                        showModal("warning", "Sudah Terdaftar", "Email atau Username sudah digunakan. Silakan tekan Login.");
-                    }
-                    return;
-                }
-                if (phoneAlreadyExists) {
-                    showModal("warning", "Nomor Sudah Terdaftar", "Nomor WhatsApp/HP ini sudah punya akun. Silakan tekan Login.");
-                    phoneInputEl.focus();
-                    return;
-                }
-
-                const newOtp = Math.floor(100000 + Math.random() * 900000).toString();
                 tempUserData = { username, email, phone: cleanedPhone, password };
-
-                await sendOtpEmail(email, username, newOtp);
-                generatedOtp = newOtp;
+                await dzApi("otp", { username, email, phone: cleanedPhone });
 
                 showOtpStep(email);
             } catch (err) {
@@ -700,35 +578,13 @@
             e.preventDefault();
             const userOtp = document.getElementById("inputOtp").value.trim();
 
-            if (userOtp !== generatedOtp) {
-                showModal("error", "OTP Salah", "Kode OTP tidak cocok.");
+            if (!tempUserData) return;
+            try {
+                await dzApi("register", { ...tempUserData, otp: userOtp });
+            } catch (err) {
+                showModal("error", "Pendaftaran Gagal", err.message);
                 return;
             }
-
-            const finalPhoneExists = await checkPhoneExists(tempUserData.phone);
-            if (finalPhoneExists) {
-                showModal("error", "Nomor Sudah Terdaftar", "Nomor WhatsApp/HP ini baru saja terdaftar akun lain. Silakan ulangi pendaftaran dengan nomor lain.");
-                backToLoginAfterOtp();
-                generatedOtp = null;
-                tempUserData = null;
-                return;
-            }
-
-            const passwordHash = await hashPassword(tempUserData.password);
-            const uid = "manual_" + Date.now();
-            const userData = {
-                uid,
-                username: tempUserData.username,
-                email: tempUserData.email,
-                phone: tempUserData.phone,
-                photo: '',
-                loginType: 'manual',
-                timestamp: Date.now()
-            };
-
-            await db.ref("manual_users/" + uid).set({ ...userData, passwordHash });
-
-            generatedOtp = null;
             tempUserData = null;
 
             backToLoginAfterOtp();
@@ -794,9 +650,7 @@
             const btn = e.currentTarget;
             btn.disabled = true;
             try {
-                const newOtp = Math.floor(100000 + Math.random() * 900000).toString();
-                await sendOtpEmail(tempUserData.email, tempUserData.username, newOtp);
-                generatedOtp = newOtp;
+                await dzApi("otp", tempUserData);
                 showModal("success", "OTP Baru Dikirim", `Kode OTP baru sudah dikirim ke ${tempUserData.email}.`);
             } catch (err) {
                 const title = err.isQuotaError ? "Kuota Email Penuh" : "Gagal Mengirim Ulang";
@@ -807,37 +661,6 @@
         });
 
         let tempForgotUser = null;
-
-        async function canSendOtp(uid) {
-            const snap = await db.ref("manual_users/" + uid + "/otpMeta").once("value");
-            const meta = snap.val() || {};
-            const now = Date.now();
-            const cooldownMs = 60 * 1000; 
-            const maxClicks = 2; // boleh kirim 2x, setelah itu baru cooldown
-
-            if (meta.lastSentAt && (now - meta.lastSentAt) < cooldownMs && (meta.countToday || 0) >= maxClicks) {
-                const wait = Math.ceil((cooldownMs - (now - meta.lastSentAt)) / 1000);
-                return { allowed: false, message: `Tunggu ${wait} detik sebelum minta kode OTP lagi.` };
-            }
-
-            return { allowed: true };
-        }
-
-        async function recordOtpSent(uid) {
-            const snap = await db.ref("manual_users/" + uid + "/otpMeta").once("value");
-            const meta = snap.val() || {};
-            const now = Date.now();
-            const todayKey = new Date().toISOString().slice(0, 10);
-            // countToday = jumlah kirim beruntun, mulai dari 1 lagi setelah cooldown lewat
-            const stillInWindow = meta.lastSentAt && (now - meta.lastSentAt) < 60 * 1000;
-            const countToday = stillInWindow && (meta.countToday || 0) < 2 ? (meta.countToday || 0) + 1 : 1;
-
-            await db.ref("manual_users/" + uid + "/otpMeta").set({
-                lastSentAt: now,
-                dateKey: todayKey,
-                countToday
-            });
-        }
 
         function showForgotStep(stepId) {
             ["stepManualForm", "stepForgotEmailForm", "stepForgotOtpForm", "stepNewPasswordForm"].forEach((id) => {
@@ -896,20 +719,6 @@
             const btn = document.getElementById("btnSendForgotOtp");
             btn.disabled = true;
             try {
-                const anyFound = await findAnyUserByIdentifier(email);
-                if (anyFound && anyFound.table === "users") {
-                    errEl.textContent = "Akun ini terdaftar lewat Google dan tidak punya password. Silakan login dengan tombol Google.";
-                    errEl.classList.add("show");
-                    return;
-                }
-
-                const found = await findManualUserByIdentifier(email);
-                if (!found) {
-                    errEl.textContent = "Email ini belum terdaftar.";
-                    errEl.classList.add("show");
-                    return;
-                }
-
                 await resetApi({ action: "request", email });
 
                 backToLoginAfterForgot();
@@ -961,14 +770,6 @@
             const warningEl = document.getElementById(warningId);
             if (!warningEl) return;
             warningEl.classList.toggle("show", show);
-        }
-
-        async function checkPhoneExists(phone) {
-            const [usersSnap, manualSnap] = await Promise.all([
-                db.ref("users").orderByChild("phone").equalTo(phone).once("value"),
-                db.ref("manual_users").orderByChild("phone").equalTo(phone).once("value")
-            ]);
-            return usersSnap.exists() || manualSnap.exists();
         }
 
         function setupPhoneChecker(ctrl, iconId, submitBtnId, warningId, onBlockChange) {
@@ -1026,14 +827,6 @@
 
             input.addEventListener("input", runCheck);
             input.addEventListener("phonechange", runCheck);
-        }
-
-        async function checkUsernameExists(username) {
-            const [usersSnap, manualSnap] = await Promise.all([
-                db.ref("users").orderByChild("username").equalTo(username).once("value"),
-                db.ref("manual_users").orderByChild("username").equalTo(username).once("value")
-            ]);
-            return usersSnap.exists() || manualSnap.exists();
         }
 
         const googleFormBlockState = { usernameInvalid: false, phoneInvalid: false };
@@ -1096,14 +889,6 @@
             updateGoogleSubmitState();
         });
         setupPhoneChecker(manualPhoneCtrl, "emailPhoneStatusIcon", null, "emailPhoneFormatWarning");
-
-        async function checkEmailExists(email) {
-            const [usersSnap, manualSnap] = await Promise.all([
-                db.ref("users").orderByChild("email").equalTo(email).once("value"),
-                db.ref("manual_users").orderByChild("email").equalTo(email).once("value")
-            ]);
-            return usersSnap.exists() || manualSnap.exists();
-        }
 
         function setupEmailChecker(inputId, iconId) {
             const input = document.getElementById(inputId);
